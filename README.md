@@ -103,7 +103,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-skill-panel.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-skill-panel.ps1 -NoBrowser
 ```
 
-## 朋友分发包
+## 分发包
 
 生成一个干净的 zip 包：
 
@@ -248,32 +248,6 @@ SKILL.md.backup-20260729-155314
 
 主题设置会保存到浏览器 `localStorage`。
 
-## Codex 剩余用量说明
-
-面板中有一个 `剩余用量` 区域，但目前没有读取 Codex 官方实时额度的本地接口。
-
-因此默认情况下，它会显示 `暂未接入`，不会伪造百分比、重置日期或套餐信息。
-
-如果你想临时手动填入展示数据，可以创建：
-
-```text
-%USERPROFILE%\.codex\skill-panel\quota.json
-```
-
-示例：
-
-```json
-{
-  "periodLabel": "1 周",
-  "remainingPercent": 89,
-  "resetDate": "8月5日",
-  "resetLabel": "2次可用重置",
-  "planLabel": "升级至 Pro"
-}
-```
-
-这只是本地展示值，不代表官方账号额度。
-
 ## 常用命令
 
 安装依赖：
@@ -335,12 +309,4 @@ POST /api/skills/:id/open
 - 检查更新依赖 git remote；没有来源记录的 Skill 无法自动判断远端更新。
 - Codex 剩余用量没有官方本地接口时只能显示占位或本地配置值。
 - 当前脚本优先支持 Windows。
-
-## 建议升级方向
-
-- 安装 Skill 向导：输入 GitHub 地址、预检、检测重名、确认安装。
-- 批量操作：批量备份、批量禁用、批量检查更新。
-- 持久化操作日志：记录每次修复、备份、禁用、检查更新。
-- 更新差异预览：先展示远端差异，再决定是否升级。
-- 自定义扫描目录：允许用户在面板里新增 Skill 根目录。
 
