@@ -1,14 +1,17 @@
 {
   "name": "skill-panel",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
+  "private": false,
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n api,ui -c teal,blue \"node server/index.js\" \"vite\"",
     "ui": "vite",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4177",
-    "api": "node server/index.js"
+    "api": "node server/index.js",
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && npm run test && npm run build",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",

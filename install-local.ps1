@@ -6,6 +6,7 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ShortcutPath = Join-Path ([Environment]::GetFolderPath("Desktop")) "Skill Panel.lnk"
 $StartScript = Join-Path $Root "start-skill-panel.ps1"
+$Launcher = Join-Path $Root "launch-skill-panel.cmd"
 
 function Assert-Command {
   param(
@@ -29,13 +30,12 @@ if (-not (Test-Path (Join-Path $Root "node_modules"))) {
 
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($ShortcutPath)
-$shortcut.TargetPath = "powershell.exe"
-$shortcut.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$StartScript`""
+$shortcut.TargetPath = "$env:SystemRoot\System32\cmd.exe"
+$shortcut.Arguments = ('/c ""{0}""' -f $Launcher)
 $shortcut.WorkingDirectory = $Root
-$shortcut.IconLocation = "powershell.exe,0"
+$shortcut.IconLocation = "$env:SystemRoot\System32\shell32.dll,220"
 $shortcut.Save()
 
 if (-not $NoStart) {
   & $StartScript
 }
-

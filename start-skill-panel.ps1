@@ -4,7 +4,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Url = "http://127.0.0.1:4177/"
+$Port = 4178
+$Url = "http://127.0.0.1:$Port/"
 
 function Test-PanelPort {
   param([int]$Port)
@@ -12,31 +13,40 @@ function Test-PanelPort {
   return $null -ne $connection
 }
 
-function Start-PanelService {
-  param(
-    [string]$Name,
-    [string]$ScriptName
-  )
+function Test-PanelHealth {
+  if (-not (Test-PanelPort $Port)) {
+    return $false
+  }
+  try {
+    $health = curl.exe --noproxy 127.0.0.1 -s --max-time 2 "http://127.0.0.1:$Port/api/health"
+    return $health -match '"name":"skill-panel"'
+  } catch {
+    return $false
+  }
+}
 
-  $logPath = Join-Path $Root "$Name.log"
-  $command = "set NO_PROXY=127.0.0.1,localhost&& npm run $ScriptName >> `"$logPath`" 2>>&1"
+function Start-PanelService {
+  $logPath = Join-Path $Root "skill-panel.log"
+  $command = "set NO_PROXY=127.0.0.1,localhost&& set SKILL_PANEL_API_PORT=$Port&& npm run build && npm run start >> `"$logPath`" 2>>&1"
   Start-Process -FilePath "cmd.exe" -ArgumentList @("/c", $command) -WorkingDirectory $Root -WindowStyle Hidden
 }
 
-if (-not (Test-PanelPort 4178)) {
-  Start-PanelService -Name "skill-panel-api" -ScriptName "api"
-}
-
-if (-not (Test-PanelPort 4177)) {
-  Start-PanelService -Name "skill-panel-ui" -ScriptName "ui"
+if (-not (Test-PanelPort $Port)) {
+  Start-PanelService
+} elseif (-not (Test-PanelHealth)) {
+  throw "127.0.0.1:$Port is occupied by another process. Close it and try again."
 }
 
 $deadline = (Get-Date).AddSeconds(20)
 while ((Get-Date) -lt $deadline) {
-  if ((Test-PanelPort 4177) -and (Test-PanelPort 4178)) {
+  if (Test-PanelHealth) {
     break
   }
   Start-Sleep -Milliseconds 500
+}
+
+if (-not (Test-PanelHealth)) {
+  throw "Skill Panel did not start within the allowed time. See skill-panel.log."
 }
 
 if (-not $NoBrowser) {

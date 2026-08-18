@@ -23,7 +23,9 @@ $include = @(
   "vite.config.js",
   "start-skill-panel.ps1",
   "install-local.ps1",
-  "README-FRIEND.md"
+  "README-FRIEND.md",
+  "LICENSE",
+  "CHANGELOG.md"
 )
 
 foreach ($item in $include) {
@@ -37,4 +39,3 @@ foreach ($item in $include) {
 
 Compress-Archive -Path (Join-Path $PackageDir "*") -DestinationPath $ZipPath
 Write-Host "Created $ZipPath"
-

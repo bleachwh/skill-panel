@@ -1,0 +1,198 @@
+/* Neo Workbench — portable primitives for dense local tools.
+   Apply data-neo-workbench="light" or "dark" to .nw-app. */
+
+.nw-app[data-neo-workbench="light"] {
+  --nw-canvas: #f4f1ea;
+  --nw-surface: #f7f5f0;
+  --nw-panel: #fffdfa;
+  --nw-ink: #142033;
+  --nw-muted: #5f6d80;
+  --nw-line: #142033;
+  --nw-accent: #ff6b5e;
+  --nw-accent-strong: #c54c41;
+  --nw-current: #2e6cf6;
+  --nw-current-surface: #edf5ff;
+  --nw-healthy-bg: #e4f7e9;
+  --nw-healthy-ink: #166238;
+  --nw-warning-bg: #fff0c9;
+  --nw-warning-ink: #71470b;
+  --nw-danger-bg: #ffe0dd;
+  --nw-danger-ink: #8d2723;
+  color-scheme: light;
+}
+
+.nw-app[data-neo-workbench="dark"] {
+  --nw-canvas: #0d1729;
+  --nw-surface: #14223a;
+  --nw-panel: #172842;
+  --nw-ink: #edf3ff;
+  --nw-muted: #a8b7ce;
+  --nw-line: #070c16;
+  --nw-accent: #ff7466;
+  --nw-accent-strong: #ff9a8f;
+  --nw-current: #5a93ff;
+  --nw-current-surface: #1f3b67;
+  --nw-healthy-bg: #173b32;
+  --nw-healthy-ink: #9ce0b2;
+  --nw-warning-bg: #3c3019;
+  --nw-warning-ink: #ffd77e;
+  --nw-danger-bg: #44252b;
+  --nw-danger-ink: #ffaaa3;
+  color-scheme: dark;
+}
+
+.nw-app {
+  min-height: 100%;
+  background: var(--nw-canvas);
+  color: var(--nw-ink);
+  font-family: "Space Grotesk", "Segoe UI Variable", system-ui, sans-serif;
+}
+
+.nw-app *,
+.nw-app *::before,
+.nw-app *::after {
+  box-sizing: border-box;
+}
+
+.nw-panel {
+  border: 2px solid var(--nw-line);
+  border-radius: 0;
+  background: var(--nw-panel);
+  color: var(--nw-ink);
+}
+
+.nw-panel--floating {
+  box-shadow: 4px 4px 0 var(--nw-line);
+}
+
+.nw-button,
+.nw-control {
+  min-height: 38px;
+  border: 2px solid var(--nw-line);
+  border-radius: 0;
+  background: var(--nw-panel);
+  box-shadow: 3px 3px 0 var(--nw-line);
+  color: var(--nw-ink);
+  font: inherit;
+}
+
+.nw-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.nw-button--primary {
+  background: var(--nw-accent);
+  color: #111827;
+}
+
+.nw-button:hover:not(:disabled) {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.nw-button:focus-visible,
+.nw-control:focus-visible,
+.nw-nav-item:focus-visible,
+.nw-row:focus-visible {
+  outline: 3px solid var(--nw-accent);
+  outline-offset: 2px;
+}
+
+.nw-sidebar {
+  border-right: 2px solid var(--nw-line);
+  background: var(--nw-panel);
+}
+
+.nw-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--nw-ink);
+  font: inherit;
+  text-align: left;
+}
+
+.nw-nav-item:hover {
+  border-color: var(--nw-line);
+  background: var(--nw-panel);
+  box-shadow: 2px 2px 0 var(--nw-line);
+}
+
+.nw-nav-item.is-active {
+  border-color: var(--nw-line);
+  background: var(--nw-accent);
+  box-shadow: 3px 3px 0 var(--nw-line);
+  color: #111827;
+}
+
+.nw-table {
+  border-top: 2px solid var(--nw-line);
+  border-bottom: 2px solid var(--nw-line);
+}
+
+.nw-row {
+  display: grid;
+  align-items: center;
+  min-height: 72px;
+  border-bottom: 2px solid var(--nw-line);
+  background: var(--nw-panel);
+  color: var(--nw-ink);
+}
+
+.nw-row:hover {
+  background: var(--nw-surface);
+  box-shadow: inset 3px 0 var(--nw-accent);
+}
+
+.nw-row.is-selected {
+  background: var(--nw-current-surface);
+  box-shadow: inset 5px 0 var(--nw-current);
+}
+
+.nw-badge,
+.nw-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--nw-line);
+  border-radius: 0;
+  background: var(--nw-panel);
+  color: var(--nw-ink);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  line-height: 1;
+  padding: 6px 8px;
+}
+
+.nw-status--healthy {
+  background: var(--nw-healthy-bg);
+  color: var(--nw-healthy-ink);
+}
+
+.nw-status--warning {
+  background: var(--nw-warning-bg);
+  color: var(--nw-warning-ink);
+}
+
+.nw-status--danger {
+  background: var(--nw-danger-bg);
+  color: var(--nw-danger-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nw-button,
+  .nw-nav-item,
+  .nw-row {
+    transition: none;
+  }
+}
