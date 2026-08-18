@@ -1,34 +1,29 @@
-# Skill Panel 本地运行说明
+# Skill Panel 使用说明
 
-这是一个本地 Skill 管理面板，只读取你电脑上的 Skill 目录：
+这是一个只在本机运行的 Skill 管理工具。它不会携带发送者的 Skill；你打开后看到的是自己电脑上的 Codex 和 WorkBuddy Skills。
 
-- `%USERPROFILE%\.codex\skills`
-- `%USERPROFILE%\.agents\skills`
-- `%USERPROFILE%\AppData\Local\hermes\skills`
+## 安装
 
-## 首次安装
+1. 安装 Node.js 20 或更高版本：https://nodejs.org/
+2. 解压 `skill-panel-local.zip`。
+3. 右键运行 `install-local.ps1`。
+4. 浏览器将打开 `http://127.0.0.1:4177/`。
 
-1. 安装 Node.js LTS：https://nodejs.org/
-2. 解压 `skill-panel-local.zip`
-3. 右键 `install-local.ps1`，选择“使用 PowerShell 运行”
-4. 浏览器会自动打开：http://127.0.0.1:4177/
+之后双击桌面的 `Skill Panel` 快捷方式即可启动。
 
-安装脚本会自动执行 `npm install`，并在桌面创建 `Skill Panel` 快捷方式。
+## 使用
 
-## 下次启动
+- 左侧在 `CODEX` 和 `WorkBuddy` 两个项目间切换；数据、备份和操作记录彼此隔离。
+- 使用顶部搜索、状态、排序和密度菜单管理大量 Skill。
+- 点击 Skill 查看用途、文件、使用方法和维护日志。
+- `Fix 修复` 会先显示修改预览；确认后才会写入，并自动备份。
+- `Disable 禁用` 会将 `SKILL.md` 改名为 `SKILL.md.disabled`；再次点击即可恢复。
+- 右上角齿轮可以给任意项目添加额外扫描目录。
 
-双击桌面的 `Skill Panel` 快捷方式即可。
+## 本地数据位置
 
-## 常用功能
+- 自定义扫描目录与操作日志：`%USERPROFILE%\.skill-panel`
+- Codex 备份：`%USERPROFILE%\.codex\skill-panel\backups`
+- WorkBuddy 备份：`%USERPROFILE%\.workbuddy\skill-panel\backups`
 
-- 搜索：按 `Ctrl K`
-- 暗黑模式：点击顶部月亮/太阳按钮
-- 检查更新：只对有 git remote 来源的 Skill 可自动判断
-- 修复：当前主要修复 `SKILL.md` 顶部 YAML 元数据问题
-- 备份：备份到 `%USERPROFILE%\.codex\skill-panel\backups`
-- 禁用：通过 `.disabled` 标记禁用，不会删除 Skill
-
-## 注意
-
-这个面板不会携带发送者电脑上的 Skills。朋友看到的是自己电脑上的本地 Skills。
-
+工具只监听 `127.0.0.1`，不会把任何 Skill 内容上传到网络。
